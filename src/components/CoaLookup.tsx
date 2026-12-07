@@ -39,26 +39,26 @@ export function CoaLookup({ externalLot }: CoaLookupProps) {
 
   return (
     <section id="coa" className="bg-[#030b1f] w-full">
-      <div className="max-w-[1440px] mx-auto px-6 lg:px-[120px] py-[80px] lg:py-[112px] flex flex-col gap-[40px]">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12 xl:px-[120px] py-16 sm:py-[80px] lg:py-[112px] flex flex-col gap-8 sm:gap-[40px]">
         <div className="flex flex-col gap-[14px] items-start">
           <span className="font-bold leading-[1.2] text-[12px] text-[#5fe1ff] tracking-[1.44px] uppercase">
             LOT LOOKUP
           </span>
-          <h2 className="font-extrabold leading-[1.04] text-[40px] sm:text-[56px] text-white tracking-[-1.12px]">
+          <h2 className="font-extrabold leading-[1.04] text-[34px] sm:text-[48px] lg:text-[56px] text-white tracking-[-1.12px]">
             Type a lot number. Get the data.
           </h2>
         </div>
 
         <div className="flex flex-col lg:flex-row gap-[20px] items-stretch w-full">
           {/* Left Lookup Panel */}
-          <div className="bg-[#071634] border border-[rgba(95,225,255,0.16)] flex flex-col gap-[20px] items-start p-[24px] sm:p-[28px] rounded-[24px] w-full lg:w-[440px] shrink-0">
+          <div className="bg-[#071634] border border-[rgba(95,225,255,0.16)] flex flex-col gap-[20px] items-start p-5 sm:p-[28px] rounded-[24px] w-full lg:w-[360px] xl:w-[440px] shrink-0">
             <span className="font-bold leading-[1.2] text-[12px] text-[rgba(255,255,255,0.55)] tracking-[1.44px] uppercase">
               Lot number
             </span>
 
             <form
               onSubmit={handleSubmit}
-              className="bg-[rgba(255,255,255,0.04)] border border-[rgba(95,225,255,0.5)] flex h-[56px] items-center pl-[18px] pr-[8px] rounded-[12px] w-full"
+              className="bg-[rgba(255,255,255,0.04)] border border-[rgba(95,225,255,0.5)] flex h-[52px] sm:h-[56px] items-center gap-2 pl-3.5 sm:pl-[18px] pr-[6px] sm:pr-[8px] rounded-[12px] w-full"
             >
               <input
                 type="text"
@@ -66,9 +66,9 @@ export function CoaLookup({ externalLot }: CoaLookupProps) {
                 onChange={(e) => setQuery(e.target.value)}
                 aria-label="Lot number"
                 placeholder="NXP-RETA-02"
-                className="flex-1 min-w-0 bg-transparent font-bold leading-[1.25] text-[18px] sm:text-[20px] text-[#5fe1ff] tracking-[-0.1px] focus:outline-none uppercase"
+                className="flex-1 min-w-0 bg-transparent font-bold leading-[1.25] text-[16px] sm:text-[20px] text-[#5fe1ff] tracking-[-0.1px] focus:outline-none uppercase"
               />
-              <Button label="Check" showArrow={false} type="submit" className="!py-[12px] !px-[22px]" />
+              <Button label="Check" showArrow={false} type="submit" className="!py-2.5 sm:!py-[12px] !px-4 sm:!px-[22px]" />
             </form>
 
             {notFoundLot && (
@@ -101,15 +101,15 @@ export function CoaLookup({ externalLot }: CoaLookupProps) {
                         : 'bg-[rgba(255,255,255,0.03)] border border-transparent hover:border-[rgba(95,225,255,0.2)]'
                     }`}
                   >
-                    <div className="flex flex-col gap-[2px] items-start">
-                      <span className="font-bold leading-[1.25] text-[16px] text-white tracking-[-0.08px]">
+                    <div className="flex flex-col gap-[2px] items-start min-w-0">
+                      <span className="font-bold leading-[1.25] text-[15px] sm:text-[16px] text-white tracking-[-0.08px]">
                         {item.lot}
                       </span>
                       <span className="font-normal leading-[1.5] text-[12px] text-[rgba(255,255,255,0.5)]">
                         {item.summary}
                       </span>
                     </div>
-                    <span className="font-bold leading-[1.25] text-[16px] text-[#5fe1ff] tracking-[-0.08px] shrink-0 ml-3">
+                    <span className="font-bold leading-[1.25] text-[15px] sm:text-[16px] text-[#5fe1ff] tracking-[-0.08px] shrink-0 ml-3">
                       {item.purity}
                     </span>
                   </button>
@@ -119,24 +119,24 @@ export function CoaLookup({ externalLot }: CoaLookupProps) {
           </div>
 
           {/* Right Result Panel */}
-          <div className="bg-[#071634] border border-[rgba(95,225,255,0.16)] flex flex-col gap-[20px] items-start p-[24px] sm:p-[28px] rounded-[24px] flex-1 min-w-0">
+          <div className="bg-[#071634] border border-[rgba(95,225,255,0.16)] flex flex-col gap-[20px] items-start p-5 sm:p-[28px] rounded-[24px] flex-1 min-w-0">
             <div className="flex flex-wrap items-center justify-between gap-3 w-full">
-              <h3 className="font-bold leading-[1.25] text-[20px] text-white tracking-[-0.1px] whitespace-pre-wrap">
+              <h3 className="font-bold leading-[1.25] text-[17px] sm:text-[20px] text-white tracking-[-0.1px] whitespace-pre-wrap">
                 {`${activeRecord.compound}  ·  ${activeRecord.lot}`}
               </h3>
               <div className="bg-[rgba(18,183,106,0.16)] flex items-start px-[12px] py-[6px] rounded-[999px] shrink-0">
-                <span className="font-bold leading-[1.2] text-[12px] text-[#12b76a] tracking-[1.44px] uppercase whitespace-nowrap">
+                <span className="font-bold leading-[1.2] text-[11px] sm:text-[12px] text-[#12b76a] tracking-[1.44px] uppercase whitespace-nowrap">
                   {activeRecord.status}
                 </span>
               </div>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-[12px] w-full">
-              <div className="bg-[rgba(255,255,255,0.03)] border border-[rgba(95,225,255,0.12)] flex flex-col gap-[4px] items-start p-[16px] rounded-[14px]">
+            <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4 gap-[12px] w-full">
+              <div className="bg-[rgba(255,255,255,0.03)] border border-[rgba(95,225,255,0.12)] flex flex-col gap-[4px] items-start p-3.5 sm:p-[16px] rounded-[14px]">
                 <span className="font-bold leading-[1.2] text-[10px] text-[rgba(255,255,255,0.5)] tracking-[1.2px] uppercase">
                   Purity
                 </span>
-                <span className="font-extrabold leading-[1.15] text-[22px] text-[#5fe1ff] tracking-[-0.22px]">
+                <span className="font-extrabold leading-[1.15] text-[20px] sm:text-[22px] text-[#5fe1ff] tracking-[-0.22px]">
                   {activeRecord.purity}
                 </span>
                 <span className="font-normal leading-[1.5] text-[12px] text-[rgba(255,255,255,0.5)]">
@@ -144,11 +144,11 @@ export function CoaLookup({ externalLot }: CoaLookupProps) {
                 </span>
               </div>
 
-              <div className="bg-[rgba(255,255,255,0.03)] border border-[rgba(95,225,255,0.12)] flex flex-col gap-[4px] items-start p-[16px] rounded-[14px]">
+              <div className="bg-[rgba(255,255,255,0.03)] border border-[rgba(95,225,255,0.12)] flex flex-col gap-[4px] items-start p-3.5 sm:p-[16px] rounded-[14px]">
                 <span className="font-bold leading-[1.2] text-[10px] text-[rgba(255,255,255,0.5)] tracking-[1.2px] uppercase">
                   Identity
                 </span>
-                <span className="font-extrabold leading-[1.15] text-[22px] text-[#5fe1ff] tracking-[-0.22px]">
+                <span className="font-extrabold leading-[1.15] text-[20px] sm:text-[22px] text-[#5fe1ff] tracking-[-0.22px]">
                   {activeRecord.identity}
                 </span>
                 <span className="font-normal leading-[1.5] text-[12px] text-[rgba(255,255,255,0.5)]">
@@ -156,11 +156,11 @@ export function CoaLookup({ externalLot }: CoaLookupProps) {
                 </span>
               </div>
 
-              <div className="bg-[rgba(255,255,255,0.03)] border border-[rgba(95,225,255,0.12)] flex flex-col gap-[4px] items-start p-[16px] rounded-[14px]">
+              <div className="bg-[rgba(255,255,255,0.03)] border border-[rgba(95,225,255,0.12)] flex flex-col gap-[4px] items-start p-3.5 sm:p-[16px] rounded-[14px]">
                 <span className="font-bold leading-[1.2] text-[10px] text-[rgba(255,255,255,0.5)] tracking-[1.2px] uppercase">
                   Endotoxin
                 </span>
-                <span className="font-extrabold leading-[1.15] text-[22px] text-[#5fe1ff] tracking-[-0.22px]">
+                <span className="font-extrabold leading-[1.15] text-[20px] sm:text-[22px] text-[#5fe1ff] tracking-[-0.22px]">
                   {activeRecord.endotoxin}
                 </span>
                 <span className="font-normal leading-[1.5] text-[12px] text-[rgba(255,255,255,0.5)]">
@@ -168,11 +168,11 @@ export function CoaLookup({ externalLot }: CoaLookupProps) {
                 </span>
               </div>
 
-              <div className="bg-[rgba(255,255,255,0.03)] border border-[rgba(95,225,255,0.12)] flex flex-col gap-[4px] items-start p-[16px] rounded-[14px]">
+              <div className="bg-[rgba(255,255,255,0.03)] border border-[rgba(95,225,255,0.12)] flex flex-col gap-[4px] items-start p-3.5 sm:p-[16px] rounded-[14px]">
                 <span className="font-bold leading-[1.2] text-[10px] text-[rgba(255,255,255,0.5)] tracking-[1.2px] uppercase">
                   Heavy metals
                 </span>
-                <span className="font-extrabold leading-[1.15] text-[22px] text-[#5fe1ff] tracking-[-0.22px]">
+                <span className="font-extrabold leading-[1.15] text-[20px] sm:text-[22px] text-[#5fe1ff] tracking-[-0.22px]">
                   {activeRecord.heavyMetals}
                 </span>
                 <span className="font-normal leading-[1.5] text-[12px] text-[rgba(255,255,255,0.5)]">

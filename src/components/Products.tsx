@@ -50,18 +50,18 @@ export function Products({
 
   return (
     <section id="shop" className="bg-[#030b1f] w-full">
-      <div className="max-w-[1440px] mx-auto px-6 lg:px-[120px] py-[80px] lg:py-[112px] flex flex-col gap-[32px]">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12 xl:px-[120px] py-16 sm:py-[80px] lg:py-[112px] flex flex-col gap-6 sm:gap-[32px]">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 w-full">
           <div className="flex flex-col gap-[14px] items-start">
             <span className="font-bold leading-[1.2] text-[12px] text-[#5fe1ff] tracking-[1.44px] uppercase">
               VERIFIED CATALOGUE
             </span>
-            <h2 className="font-extrabold leading-[1.04] text-[40px] sm:text-[56px] text-white tracking-[-1.12px]">
+            <h2 className="font-extrabold leading-[1.04] text-[34px] sm:text-[48px] lg:text-[56px] text-white tracking-[-1.12px]">
               Every lot, every result.
             </h2>
           </div>
 
-          <div className="flex flex-wrap gap-[12px] items-center">
+          <div className="flex flex-wrap gap-[10px] sm:gap-[12px] items-center">
             <div className="flex flex-wrap gap-[8px] items-start">
               {TABS.map((tab) => {
                 const isActive = activeCategory === tab;
@@ -70,7 +70,7 @@ export function Products({
                     key={tab}
                     type="button"
                     onClick={() => onCategoryChange(tab)}
-                    className={`cursor-pointer px-[18px] py-[10px] rounded-[10px] font-semibold leading-[1.2] text-[14px] transition-colors whitespace-nowrap ${
+                    className={`cursor-pointer px-3.5 sm:px-[18px] py-2 sm:py-[10px] rounded-[10px] font-semibold leading-[1.2] text-[13px] sm:text-[14px] transition-colors whitespace-nowrap ${
                       isActive
                         ? 'bg-[#5fe1ff] text-[#030b1f]'
                         : 'bg-[rgba(255,255,255,0.04)] border border-[rgba(95,225,255,0.2)] text-white hover:border-[#5fe1ff]'
@@ -86,16 +86,16 @@ export function Products({
               <button
                 type="button"
                 onClick={() => setSortMenuOpen((o) => !o)}
-                className="cursor-pointer border border-[rgba(95,225,255,0.2)] hover:border-[#5fe1ff] transition-colors flex gap-[8px] items-center px-[14px] py-[10px] rounded-[10px]"
+                className="cursor-pointer border border-[rgba(95,225,255,0.2)] hover:border-[#5fe1ff] transition-colors flex gap-[8px] items-center px-[14px] py-2 sm:py-[10px] rounded-[10px]"
               >
-                <span className="font-semibold leading-[1.2] text-[14px] text-white whitespace-nowrap">
+                <span className="font-semibold leading-[1.2] text-[13px] sm:text-[14px] text-white whitespace-nowrap">
                   {SORT_LABELS[sortBy]}
                 </span>
                 <img alt="" className="block size-[14px]" src={imgIconChev} />
               </button>
 
               {sortMenuOpen && (
-                <div className="absolute right-0 mt-2 w-[176px] bg-[#071634] border border-[rgba(95,225,255,0.25)] rounded-[12px] shadow-xl py-1.5 z-20">
+                <div className="absolute left-0 sm:left-auto sm:right-0 mt-2 w-[176px] bg-[#071634] border border-[rgba(95,225,255,0.25)] rounded-[12px] shadow-xl py-1.5 z-20">
                   {(Object.keys(SORT_LABELS) as SortOption[]).map((option) => (
                     <button
                       key={option}
@@ -120,7 +120,7 @@ export function Products({
         </div>
 
         {/* Product Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[20px] w-full">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-[20px] w-full">
           {visibleProducts.map((product) => {
             const isJustAdded = justAddedId === product.id;
             return (

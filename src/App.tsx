@@ -70,7 +70,7 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#030b1f] text-white flex flex-col w-full">
+    <div className="min-h-screen bg-[#030b1f] text-white flex flex-col w-full overflow-x-clip">
       <Header
         cartCount={cartCount}
         onOpenCart={() => setCartOpen(true)}

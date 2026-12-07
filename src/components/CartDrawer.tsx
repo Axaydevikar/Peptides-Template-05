@@ -40,7 +40,7 @@ export function CartDrawer({
         onClick={onClose}
         aria-hidden="true"
       />
-      <aside className="relative z-10 w-full max-w-[420px] bg-[#071634] border-l border-[rgba(95,225,255,0.2)] h-full flex flex-col p-6 shadow-2xl">
+      <aside className="relative z-10 w-full max-w-[420px] bg-[#071634] border-l border-[rgba(95,225,255,0.2)] h-full flex flex-col p-4 sm:p-6 shadow-2xl">
         <div className="flex items-center justify-between pb-4 border-b border-[rgba(95,225,255,0.14)]">
           <div>
             <p className="font-bold text-[12px] text-[#5fe1ff] tracking-[1.44px] uppercase">
@@ -126,16 +126,16 @@ export function CartDrawer({
               <span>Total</span>
               <span className="text-[#5fe1ff]">${total.toFixed(2)}</span>
             </div>
-            <div className="flex gap-2 mt-1">
+            <div className="flex flex-wrap sm:flex-nowrap gap-2 mt-1">
               <Button
                 label="Checkout verified lot"
-                className="flex-1"
+                className="flex-1 min-w-[200px]"
                 onClick={onClose}
               />
               <button
                 type="button"
                 onClick={onClear}
-                className="cursor-pointer px-4 rounded-[999px] border border-[rgba(255,255,255,0.2)] text-[13px] font-semibold text-white/70 hover:text-white hover:border-white/50"
+                className="cursor-pointer px-4 py-3 sm:py-0 rounded-[999px] border border-[rgba(255,255,255,0.2)] text-[13px] font-semibold text-white/70 hover:text-white hover:border-white/50 flex-1 sm:flex-initial"
               >
                 Clear
               </button>

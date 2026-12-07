@@ -34,23 +34,23 @@ export function Faq() {
 
   return (
     <section id="faq" className="bg-[#030b1f] w-full">
-      <div className="max-w-[1440px] mx-auto px-6 lg:px-[120px] py-[80px] lg:py-[112px]">
-        <div className="flex flex-col lg:flex-row gap-[40px] lg:gap-[64px] items-start w-full">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12 xl:px-[120px] py-16 sm:py-[80px] lg:py-[112px]">
+        <div className="flex flex-col lg:flex-row gap-8 lg:gap-12 xl:gap-[64px] items-start w-full">
           {/* Left Topics Column */}
-          <div className="flex flex-col gap-[28px] items-start w-full lg:w-[360px] shrink-0">
+          <div className="flex flex-col gap-6 sm:gap-[28px] items-start w-full lg:w-[320px] xl:w-[360px] shrink-0">
             <div className="flex flex-col gap-[16px] items-start w-full">
               <span className="font-bold leading-[1.2] text-[12px] text-[#5fe1ff] tracking-[1.44px] uppercase">
                 SUPPORT / FAQ
               </span>
-              <h2 className="font-extrabold leading-[1.04] text-[40px] sm:text-[56px] text-white tracking-[-1.12px]">
+              <h2 className="font-extrabold leading-[1.04] text-[34px] sm:text-[48px] xl:text-[56px] text-white tracking-[-1.12px]">
                 Need data? Ask.
               </h2>
-              <p className="font-normal leading-[1.6] text-[18px] text-white">
+              <p className="font-normal leading-[1.6] text-[16px] sm:text-[18px] text-white">
                 Filter by topic or search the full list.
               </p>
             </div>
 
-            <div className="flex flex-col gap-[8px] items-start w-full">
+            <div className="grid grid-cols-2 lg:flex lg:flex-col gap-[8px] items-stretch w-full">
               {FAQ_TOPICS.map((topic) => {
                 const isSelected = activeTopic === topic && !searchQuery.trim();
                 return (
@@ -58,14 +58,14 @@ export function Faq() {
                     key={topic}
                     type="button"
                     onClick={() => handleTopicClick(topic)}
-                    className={`cursor-pointer text-left border flex items-center px-[18px] py-[14px] rounded-[12px] w-full transition-colors ${
+                    className={`cursor-pointer text-left border flex items-center px-3.5 sm:px-[18px] py-3 sm:py-[14px] rounded-[12px] w-full transition-colors ${
                       isSelected
                         ? 'bg-[rgba(95,225,255,0.12)] border-[#5fe1ff]'
                         : 'bg-transparent border-[rgba(255,255,255,0.12)] hover:border-[rgba(95,225,255,0.4)]'
                     }`}
                   >
                     <span
-                      className={`font-semibold leading-[1.2] text-[15px] ${
+                      className={`font-semibold leading-[1.2] text-[13px] sm:text-[15px] ${
                         isSelected ? 'text-[#5fe1ff]' : 'text-[rgba(255,255,255,0.7)]'
                       }`}
                     >
@@ -79,7 +79,7 @@ export function Faq() {
 
           {/* Right Accordion Column */}
           <div className="flex flex-1 flex-col gap-[12px] items-start w-full min-w-0">
-            <div className="bg-[rgba(255,255,255,0.06)] border border-[rgba(255,255,255,0.14)] focus-within:border-[#5fe1ff] transition-colors flex gap-[12px] items-center px-[20px] py-[16px] rounded-[14px] w-full">
+            <div className="bg-[rgba(255,255,255,0.06)] border border-[rgba(255,255,255,0.14)] focus-within:border-[#5fe1ff] transition-colors flex gap-[12px] items-center px-4 sm:px-[20px] py-3.5 sm:py-[16px] rounded-[14px] w-full">
               <img alt="" className="block size-[18px] shrink-0" src={imgIconSearch} />
               <input
                 type="text"
@@ -87,12 +87,12 @@ export function Faq() {
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search questions…"
                 aria-label="Search FAQ questions"
-                className="flex-1 min-w-0 bg-transparent font-normal leading-[1.6] text-[16px] text-white placeholder:text-[rgba(255,255,255,0.5)] focus:outline-none"
+                className="flex-1 min-w-0 bg-transparent font-normal leading-[1.6] text-[15px] sm:text-[16px] text-white placeholder:text-[rgba(255,255,255,0.5)] focus:outline-none"
               />
             </div>
 
             {filteredItems.length === 0 ? (
-              <div className="bg-[rgba(255,255,255,0.03)] border border-[rgba(255,255,255,0.1)] px-[24px] py-[22px] rounded-[16px] w-full text-[rgba(255,255,255,0.65)] text-[15px]">
+              <div className="bg-[rgba(255,255,255,0.03)] border border-[rgba(255,255,255,0.1)] px-5 sm:px-[24px] py-4 sm:py-[22px] rounded-[16px] w-full text-[rgba(255,255,255,0.65)] text-[15px]">
                 No FAQ entries matched "{searchQuery}". Clear the search box to browse all topics.
               </div>
             ) : (
@@ -101,7 +101,7 @@ export function Faq() {
                 return (
                   <div
                     key={item.id}
-                    className={`border flex flex-col gap-[12px] items-start px-[24px] py-[22px] rounded-[16px] w-full transition-colors ${
+                    className={`border flex flex-col gap-[12px] items-start px-5 sm:px-[24px] py-4 sm:py-[22px] rounded-[16px] w-full transition-colors ${
                       isExpanded
                         ? 'bg-[rgba(255,255,255,0.06)] border-[rgba(95,225,255,0.5)]'
                         : 'bg-[rgba(255,255,255,0.03)] border-[rgba(255,255,255,0.1)] hover:border-[rgba(95,225,255,0.3)]'
@@ -113,7 +113,7 @@ export function Faq() {
                       aria-expanded={isExpanded}
                       className="cursor-pointer flex gap-[16px] items-center w-full text-left"
                     >
-                      <span className="flex-1 font-bold leading-[1.25] text-[20px] text-white tracking-[-0.1px]">
+                      <span className="flex-1 font-bold leading-[1.25] text-[17px] sm:text-[20px] text-white tracking-[-0.1px]">
                         {item.question}
                       </span>
                       <img
@@ -124,7 +124,7 @@ export function Faq() {
                     </button>
 
                     {isExpanded && (
-                      <p className="font-normal leading-[1.6] text-[16px] text-[rgba(255,255,255,0.7)] w-full">
+                      <p className="font-normal leading-[1.6] text-[15px] sm:text-[16px] text-[rgba(255,255,255,0.7)] w-full">
                         {item.answer}
                       </p>
                     )}
