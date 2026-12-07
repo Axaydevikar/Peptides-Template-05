@@ -1,0 +1,10 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="240" height="32" viewBox="0 0 240 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Sparkline" clip-path="url(#clip0_0_805)">
+<path id="Vector" d="M0 14.7L12 16.2L24 18.5L36 21.3L48 23.9L60 26.1L72 27.2H84L96 25.9L108 23.5L120 20.2L132 16.7L144 13.2L156 10.5L168 8.7L180 8.1L192 8.8L204 10.5L216 13L228 15.8L240 18.4" stroke-width="1.6" stroke="#5FE1FF" stroke-opacity="0.6"/>
+</g>
+<defs>
+<clipPath id="clip0_0_805">
+<rect width="240" height="32" fill="white"/>
+</clipPath>
+</defs>
+</svg>

@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+:root {
+  --colour-midnight: #030b1f;
+  --colour-cyan: #5fe1ff;
+  --colour-success: #12b76a;
+  --colour-white: #ffffff;
+}
+
+@layer base {
+  html {
+    font-family: 'Archivo', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    scroll-behavior: smooth;
+    background-color: #030b1f;
+    color: #ffffff;
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    background-color: #030b1f;
+    font-variation-settings: "wdth" 100;
+  }
+}
+
+/* Custom range slider for Bundle Calculator */
+input[type="range"].midnight-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].midnight-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: #5fe1ff;
+  border: 3px solid #ffffff;
+  box-shadow: 0 0 18px rgba(95, 225, 255, 0.75);
+  cursor: pointer;
+}
+
+input[type="range"].midnight-slider::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: #5fe1ff;
+  border: 3px solid #ffffff;
+  box-shadow: 0 0 18px rgba(95, 225, 255, 0.75);
+  cursor: pointer;
+}
